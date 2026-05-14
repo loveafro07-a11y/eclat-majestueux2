@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Éclat Majestueux, institut de beauté à Obili, Yaoundé."
+    />
+    <title>Éclat Majestueux - Institut de Beauté à Obili</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #d4af37;
+        --fuchsia: #e91e8c;
+        --black: #000000;
+        --white: #ffffff;
+        --pink: #ffd6e7;
+        --cream: #fff9f1;
+        --cream-strong: #fff3df;
+        --text-soft: rgba(0, 0, 0, 0.72);
+        --shadow: 0 22px 60px rgba(0, 0, 0, 0.08);
+        --glow: 0 18px 50px rgba(233, 30, 140, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--black);
+        background:
+          radial-gradient(circle at top left, rgba(255, 214, 231, 0.7), transparent 34rem),
+          linear-gradient(180deg, var(--cream) 0%, var(--white) 42%, var(--cream) 100%);
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .page {
+        overflow: hidden;
+      }
+
+      .section {
+        padding: 44px 20px;
+      }
+
+      .section-tight {
+        padding: 28px 20px;
+      }
+
+      .container {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+      }
+
+      .hero-card,
+      .location-card,
+      .offer-card,
+      .contact-card,
+      .step-card,
+      .service-card {
+        border: 1px solid rgba(212, 175, 55, 0.24);
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card {
+        border-color: rgba(255, 255, 255, 0.9);
+        border-radius: 32px;
+        padding: 40px 20px;
+        text-align: center;
+        backdrop-filter: blur(12px);
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+        place-items: center;
+        border: 1px solid rgba(212, 175, 55, 0.72);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--fuchsia);
+        font: 700 30px "Playfair Display", Georgia, serif;
+      }
+
+      .brand-logo {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto;
+        border-radius: 999px;
+        object-fit: contain;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--fuchsia);
+        font: 700 13px Arial, sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .hero-eyebrow {
+        margin-top: 22px;
+        color: var(--gold);
+        letter-spacing: 0.24em;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        margin: 14px 0 0;
+        font: 400 clamp(4.1rem, 18vw, 7.5rem) / 0.92 "Great Vibes", cursive;
+      }
+
+      .hero-subtitle {
+        margin: 18px auto 0;
+        color: var(--fuchsia);
+        font: 700 clamp(1.55rem, 6vw, 2.25rem) / 1.12 "Playfair Display", Georgia, serif;
+      }
+
+      .hero-text,
+      .section-description,
+      .step-text,
+      .contact-text,
+      .offer-text {
+        color: var(--text-soft);
+        font-size: 1.25rem;
+        line-height: 1.55;
+      }
+
+      .hero-text {
+        max-width: 560px;
+        margin: 20px auto 0;
+      }
+
+      .button-row {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 13px 22px;
+        border: 1px solid transparent;
+        font: 700 1rem Arial, sans-serif;
+        transition:
+          transform 180ms ease,
+          background 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: var(--fuchsia);
+        color: var(--white);
+        box-shadow: var(--glow);
+      }
+
+      .button-primary:hover {
+        background: #d3197f;
+      }
+
+      .button-secondary {
+        border-color: var(--gold);
+        background: var(--white);
+        color: var(--black);
+      }
+
+      .button-secondary:hover {
+        background: rgba(255, 214, 231, 0.45);
+      }
+
+      .location-card,
+      .contact-card {
+        border-radius: 28px;
+        padding: 24px;
+      }
+
+      .location-grid,
+      .contact-grid,
+      .offer-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .location-title,
+      .contact-title,
+      .offer-title,
+      .section-title {
+        margin: 12px 0 0;
+        font: 700 clamp(2rem, 8vw, 3rem) / 1.08 "Playfair Display", Georgia, serif;
+      }
+
+      .mini-card,
+      .contact-line {
+        border-radius: 22px;
+        padding: 18px;
+        background: var(--cream);
+        font-size: 1.25rem;
+        line-height: 1.35;
+      }
+
+      .mini-card.highlight {
+        background: rgba(255, 214, 231, 0.58);
+      }
+
+      .mini-card strong,
+      .contact-line strong {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--fuchsia);
+        font: 700 12px Arial, sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .section-heading {
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .section-description {
+        margin: 18px auto 0;
+      }
+
+      .steps-grid {
+        display: grid;
+        gap: 22px;
+        margin-top: 36px;
+      }
+
+      .step-card {
+        overflow: hidden;
+        border-radius: 28px;
+      }
+
+      .step-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .step-content {
+        padding: 22px;
+      }
+
+      .step-number {
+        margin: 0;
+        color: var(--gold);
+        font: 700 13px Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .step-title {
+        margin: 10px 0 0;
+        font: 700 1.65rem / 1.12 "Playfair Display", Georgia, serif;
+      }
+
+      .step-text {
+        margin: 12px 0 0;
+        font-size: 1.15rem;
+      }
+
+      .center-action {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .quick-landmarks {
+        display: grid;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .landmark-step {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid rgba(212, 175, 55, 0.24);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.86);
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .landmark-number {
+        display: grid;
+        flex: 0 0 auto;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 999px;
+        background: var(--fuchsia);
+        color: var(--white);
+        font: 700 0.95rem Arial, sans-serif;
+      }
+
+      .landmark-text {
+        font: 700 1.28rem / 1.2 "Playfair Display", Georgia, serif;
+      }
+
+      .landmark-arrow {
+        display: none;
+        color: var(--gold);
+        font: 700 1.4rem Arial, sans-serif;
+      }
+
+      .offer-card {
+        border-color: rgba(0, 0, 0, 0.9);
+        border-radius: 32px;
+        padding: 28px;
+        background: var(--black);
+        color: var(--white);
+      }
+
+      .offer-card .eyebrow {
+        color: var(--gold);
+      }
+
+      .offer-title {
+        color: var(--white);
+      }
+
+      .offer-text {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .services-grid {
+        display: grid;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .service-card {
+        border-radius: 24px;
+        padding: 20px;
+        text-align: center;
+        font: 700 1.35rem "Playfair Display", Georgia, serif;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 700ms ease,
+          transform 700ms ease;
+        transition-delay: var(--delay, 0ms);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-left {
+        transform: translateX(-24px);
+      }
+
+      .reveal-right {
+        transform: translateX(24px);
+      }
+
+      .reveal-scale {
+        transform: translateY(18px) scale(0.96);
+      }
+
+      .reveal-left.is-visible,
+      .reveal-right.is-visible,
+      .reveal-scale.is-visible {
+        transform: translateX(0) translateY(0) scale(1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .button,
+        .reveal {
+          transition: none;
+        }
+
+        .reveal,
+        .reveal-left,
+        .reveal-right,
+        .reveal-scale {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .contact-text {
+        margin-top: 16px;
+      }
+
+      .contact-lines {
+        display: grid;
+        gap: 12px;
+      }
+
+      .floating-whatsapp {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 20;
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 999px;
+        background: #25d366;
+        color: var(--white);
+        padding: 14px 18px;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+        font: 700 0.98rem Arial, sans-serif;
+      }
+
+      .floating-whatsapp span:first-child {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        font-size: 1.1rem;
+      }
+
+      footer {
+        padding: 30px 20px 38px;
+        color: rgba(0, 0, 0, 0.65);
+        text-align: center;
+        font-size: 1.05rem;
+      }
+
+      @media (min-width: 680px) {
+        .section {
+          padding: 62px 32px;
+        }
+
+        .section-tight {
+          padding: 34px 32px;
+        }
+
+        .hero-card {
+          padding: 56px 42px;
+        }
+
+        .button-row {
+          flex-direction: row;
+          justify-content: center;
+        }
+
+        .steps-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 920px) {
+        .location-grid {
+          grid-template-columns: 1fr 1fr 1fr;
+          align-items: stretch;
+        }
+
+        .offer-grid,
+        .contact-grid {
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        .quick-landmarks {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 16px;
+        }
+
+        .landmark-step {
+          flex-direction: column;
+          align-items: flex-start;
+          min-height: 150px;
+        }
+
+        .landmark-arrow {
+          position: absolute;
+          top: 50%;
+          right: -18px;
+          display: block;
+          transform: translateY(-50%);
+        }
+
+        .quick-landmarks .landmark-step:last-child .landmark-arrow {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const googleMapsUrl = "LIEN_GOOGLE_MAPS_A_COMPLETER";
+
+      const siteConfig = {
+        brandName: "Éclat Majestueux",
+        businessType: "Institut de Beauté",
+        city: "Yaoundé, Cameroun",
+        district: "Obili",
+        location: "Carrefour Kameni, Obili, Yaoundé",
+        landmark: "bâtiment Institut Elite",
+        shopHint: "Première boutique après les escaliers blancs",
+        openingHours: "À compléter",
+        facebookUrl: "À compléter",
+        instagramUrl: "À compléter",
+        logo: {
+          enabled: true,
+          path: "public/images/logo.png",
+          alt: "Logo Éclat Majestueux"
+        },
+        whatsapp: {
+          display: "+237 6 53 12 29 32",
+          international: "237653122932"
+        },
+        whatsappUrl:
+          "https://wa.me/237653122932?text=Bonjour%20Éclat%20Majestueux%2C%20je%20viens%20depuis%20votre%20lien%20bio%20et%20j'aimerais%20prendre%20rendez-vous.",
+        hero: {
+          subtitle: "Institut de Beauté à Obili, Yaoundé",
+          description: "Coiffure, onglerie et mise en beauté pour révéler votre éclat."
+        },
+        directions:
+          "Une fois au Carrefour Kameni Obili en bas, regardez en face vers l’avenue. Vous verrez la plaque du bâtiment Institut Elite. Passez derrière cette plaque, repérez les escaliers blancs, puis montez. L’institut se trouve à la première boutique.",
+        offer: {
+          title: "Pack Beauté à 10 000 FCFA",
+          detail: "Rasta américains + pose vernis mains + pose vernis pieds"
+        },
+        services: [
+          "Coiffure",
+          "Onglerie",
+          "Pose vernis mains",
+          "Pose vernis pieds",
+          "Mise en beauté"
+        ],
+        findingSteps: [
+          {
+            title: "Arrivez au Carrefour Kameni Obili",
+            text: "Rendez-vous au Carrefour Kameni, Obili, en bas.",
+            image: "public/images/carrefour-kameni.png",
+            alt: "Carrefour Kameni à Obili"
+          },
+          {
+            title: "Repérez la plaque Institut Elite",
+            text: "Regardez vers l’avenue : vous verrez la plaque du bâtiment Institut Elite.",
+            image: "public/images/plaque-institut-elite.png",
+            alt: "Plaque du bâtiment Institut Elite"
+          },
+          {
+            title: "Passez derrière la plaque",
+            text: "Derrière la plaque, vous verrez des escaliers blancs.",
+            image: "public/images/escaliers-blancs.png",
+            alt: "Escaliers blancs derrière la plaque"
+          },
+          {
+            title: "Montez à la première boutique",
+            text: "Éclat Majestueux se trouve à la première boutique après les escaliers.",
+            image: "public/images/premiere-boutique.png",
+            alt: "Première boutique de l’institut"
+          }
+        ]
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+          link.href = siteConfig.whatsappUrl;
+        });
+
+        const hasGoogleMapsUrl = googleMapsUrl.startsWith("https://");
+        document.querySelectorAll("[data-maps]").forEach((link) => {
+          link.href = hasGoogleMapsUrl ? googleMapsUrl : "#itineraire";
+          if (hasGoogleMapsUrl) {
+            link.target = "_blank";
+            link.rel = "noreferrer";
+          } else {
+            link.removeAttribute("target");
+            link.removeAttribute("rel");
+          }
+        });
+
+        const brandSlot = document.querySelector("[data-brand-mark]");
+        if (brandSlot && siteConfig.logo.enabled) {
+          brandSlot.innerHTML = `<img class="brand-logo" src="${siteConfig.logo.path}" alt="${siteConfig.logo.alt}">`;
+        }
+
+        document.querySelector("[data-brand-name]").textContent = siteConfig.brandName;
+        document.querySelector("[data-business-type]").textContent = siteConfig.businessType;
+        document.querySelector("[data-hero-subtitle]").textContent = siteConfig.hero.subtitle;
+        document.querySelector("[data-hero-description]").textContent = siteConfig.hero.description;
+        document.querySelector("[data-location]").textContent = siteConfig.location.replace(", Obili,", ", Obili —");
+        document.querySelector("[data-landmark]").textContent = siteConfig.landmark;
+        document.querySelector("[data-shop-hint]").textContent = siteConfig.shopHint;
+        document.querySelector("[data-directions]").textContent = siteConfig.directions;
+        document.querySelector("[data-offer-title]").textContent = siteConfig.offer.title;
+        document.querySelector("[data-offer-detail]").textContent = siteConfig.offer.detail;
+        document.querySelectorAll("[data-contact-whatsapp]").forEach((item) => {
+          item.textContent = siteConfig.whatsapp.display;
+        });
+        document.querySelector("[data-contact-location]").textContent = siteConfig.location;
+        document.querySelector("[data-contact-landmark]").textContent = "Institut Elite";
+        document.querySelector("[data-contact-hours]").textContent = siteConfig.openingHours;
+
+        const steps = document.querySelector("[data-steps]");
+        steps.innerHTML = siteConfig.findingSteps
+          .map(
+            (step, index) => `
+              <article class="step-card reveal reveal-scale" style="--delay: ${index * 90}ms">
+                <img class="step-image" src="${step.image}" alt="${step.alt}">
+                <div class="step-content">
+                  <p class="step-number">Étape ${index + 1}</p>
+                  <h3 class="step-title">${step.title}</h3>
+                  <p class="step-text">${step.text}</p>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+
+        const services = document.querySelector("[data-services]");
+        services.innerHTML = siteConfig.services
+          .map(
+            (service, index) =>
+              `<div class="service-card reveal" style="--delay: ${index * 70}ms">${service}</div>`
+          )
+          .join("");
+
+        const landmarks = document.querySelector("[data-quick-landmarks]");
+        const quickLandmarks = [
+          "Carrefour Kameni",
+          "Plaque Institut Elite",
+          "Escaliers blancs",
+          "Première boutique"
+        ];
+        landmarks.innerHTML = quickLandmarks
+          .map(
+            (landmark, index) => `
+              <div class="landmark-step reveal" style="--delay: ${index * 80}ms">
+                <span class="landmark-number">${index + 1}</span>
+                <span class="landmark-text">${landmark}</span>
+                <span class="landmark-arrow">→</span>
+              </div>
+            `
+          )
+          .join("");
+
+        const animatedItems = document.querySelectorAll(".reveal");
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.16,
+            rootMargin: "0px 0px -40px 0px"
+          }
+        );
+
+        animatedItems.forEach((item) => revealObserver.observe(item));
+      });
+    </script>
+
+    <main class="page">
+      <section class="section-tight">
+        <div class="container">
+          <div class="hero-card reveal reveal-scale">
+            <div class="brand-mark" data-brand-mark>ÉM</div>
+            <p class="eyebrow hero-eyebrow" data-business-type>Institut de Beauté</p>
+            <h1 data-brand-name>Éclat Majestueux</h1>
+            <p class="hero-subtitle" data-hero-subtitle>Institut de Beauté à Obili, Yaoundé</p>
+            <p class="hero-text" data-hero-description>
+              Coiffure, onglerie et mise en beauté pour révéler votre éclat.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="#" target="_blank" rel="noreferrer" data-whatsapp>
+                Écrire sur WhatsApp
+              </a>
+              <a class="button button-secondary" href="#" target="_blank" rel="noreferrer" data-maps>
+                Voir l’itinéraire
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="location-card reveal">
+            <div class="location-grid">
+              <div>
+                <p class="eyebrow">Localisation</p>
+                <h2 class="location-title" data-location>Carrefour Kameni, Obili — Yaoundé</h2>
+              </div>
+              <div class="mini-card">
+                <strong>Repère</strong>
+                <span data-landmark>bâtiment Institut Elite</span>
+              </div>
+              <div class="mini-card highlight">
+                <strong>Arrivée</strong>
+                <span data-shop-hint>Première boutique après les escaliers blancs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="itineraire">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Repères rapides</p>
+            <h2 class="section-title">Le chemin en 4 repères</h2>
+          </div>
+          <div class="quick-landmarks" data-quick-landmarks></div>
+
+          <div style="height: 54px"></div>
+
+          <div class="section-heading reveal">
+            <p class="eyebrow">Itinéraire</p>
+            <h2 class="section-title">Comment nous trouver ?</h2>
+            <p class="section-description" data-directions></p>
+          </div>
+          <div class="steps-grid" data-steps></div>
+          <div class="center-action">
+            <a class="button button-secondary reveal" href="#" target="_blank" rel="noreferrer" data-maps>
+              Ouvrir l’itinéraire
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="offer-card reveal reveal-left">
+            <div class="offer-grid">
+              <div>
+                <p class="eyebrow">Offre principale</p>
+                <h2 class="offer-title" data-offer-title>Pack Beauté à 10 000 FCFA</h2>
+                <p class="offer-text" data-offer-detail>
+                  Rasta américains + pose vernis mains + pose vernis pieds
+                </p>
+              </div>
+              <a class="button button-primary" href="#" target="_blank" rel="noreferrer" data-whatsapp>
+                Réserver sur WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Services</p>
+            <h2 class="section-title">Beauté, coiffure et onglerie</h2>
+            <p class="section-description">Coiffure, onglerie et mise en beauté pour révéler votre éclat.</p>
+          </div>
+          <div class="services-grid" data-services></div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="contact-card reveal reveal-right">
+            <div class="contact-grid">
+              <div>
+                <p class="eyebrow">Contact</p>
+                <h2 class="contact-title">Prendre rendez-vous</h2>
+                <p class="contact-text">WhatsApp : <span data-contact-whatsapp>+237 6 53 12 29 32</span></p>
+                <a class="button button-primary" href="#" target="_blank" rel="noreferrer" data-whatsapp>
+                  Écrire sur WhatsApp
+                </a>
+              </div>
+              <div class="contact-lines">
+                <div class="contact-line">
+                  <strong>WhatsApp</strong>
+                  <span data-contact-whatsapp>+237 6 53 12 29 32</span>
+                </div>
+                <div class="contact-line">
+                  <strong>Localisation</strong>
+                  <span data-contact-location>Carrefour Kameni, Obili, Yaoundé</span>
+                </div>
+                <div class="contact-line">
+                  <strong>Repère</strong>
+                  <span data-contact-landmark>Institut Elite</span>
+                </div>
+                <div class="contact-line">
+                  <strong>Horaires</strong>
+                  <span data-contact-hours>À compléter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>© 2026 Éclat Majestueux — Institut de Beauté. Tous droits réservés.</footer>
+      <a class="floating-whatsapp" href="#" target="_blank" rel="noreferrer" data-whatsapp>
+        <span>☎</span>
+        <span>WhatsApp</span>
+      </a>
+    </main>
+  </body>
+</html>
